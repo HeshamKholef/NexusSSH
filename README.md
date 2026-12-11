@@ -1,1 +1,153 @@
-PGRpdiBhbGlnbj0iY2VudGVyIj4KCjxpbWcgc3JjPSJhc3NldHMvbmV4dXNzc2gtaWNvbi5zdmciIGFsdD0iTmV4dXNTU0ggbG9nbyIgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiPgoKIyBOZXh1c1NTSAoKKipBIG1vZGVybiwgb3Blbi1zb3VyY2UgU1NIICYgU0ZUUCBkZXNrdG9wIGNsaWVudCDigJQgZmFzdCwgc2VjdXJlLCBhbmQgMTAwJSBsb2NhbC4qKgoKWyFbTGljZW5zZTogSVNDXShodHRwczovL2ltZy5zaGllbGRzLmlvL2JhZGdlL0xpY2Vuc2UtSVNDLWJsdWUuc3ZnKV0oTElDRU5TRSkKWyFbUGxhdGZvcm1dKGh0dHBzOi8vaW1nLnNoaWVsZHMuaW8vYmFkZ2UvcGxhdGZvcm0tV2luZG93cyUyMCU3QyUyMG1hY09TJTIwJTdDJTIwTGludXgtbGlnaHRncmV5LnN2ZyldKCNpbnN0YWxsYXRpb24pClshW1RhdXJpXShodHRwczovL2ltZy5zaGllbGRzLmlvL2JhZGdlL1RhdXJpLTIueC0yNEM4REIuc3ZnKV0oaHR0cHM6Ly90YXVyaS5hcHApClshW1JlYWN0XShodHRwczovL2ltZy5zaGllbGRzLmlvL2JhZGdlL1JlYWN0LTE5LTYxREFGQi5zdmcpXShodHRwczovL3JlYWN0LmRldikKWyFbR2l0SHViIHJlbGVhc2VdKGh0dHBzOi8vaW1nLnNoaWVsZHMuaW8vZ2l0aHViL3YvcmVsZWFzZS9IZXNoYW1LaG9sZWYvTmV4dXNTU0gpXShodHRwczovL2dpdGh1Yi5jb20vSGVzaGFtS2hvbGVmL05leHVzU1NIL3JlbGVhc2VzKQoKW0Rvd25sb2FkXSgjaW5zdGFsbGF0aW9uKSAmbmJzcDvCtyZuYnNwOyBbRmVhdHVyZXNdKCNmZWF0dXJlcykgJm5ic3A7wrcmbmJzcDsgW0J1aWxkIGZyb20gc291cmNlXSgjYnVpbGQtZnJvbS1zb3VyY2UpICZuYnNwO8K3Jm5ic3A7IFtDb250cmlidXRpbmddKCNjb250cmlidXRpbmcpICZuYnNwO8K3Jm5ic3A7IFtXZWJzaXRlXShodHRwczovL25leHVzc3NoLmhvdHNoZWxscy5uZXQpCgo8L2Rpdj4KCi0tLQoKTmV4dXNTU0ggaXMgYSBmcmVlLCBvcGVuLXNvdXJjZSBkZXNrdG9wIGNsaWVudCBmb3IgU1NIIHRlcm1pbmFscyBhbmQgU0ZUUCBmaWxlIHRyYW5zZmVycy4gSXQgaXMgYnVpbHQgd2l0aCBbVGF1cmldKGh0dHBzOi8vdGF1cmkuYXBwKSAoUnVzdCBiYWNrZW5kKSBhbmQgUmVhY3QsIHNvIGl0IGlzIHRpbnkgKH44IE1CKSwgZmFzdCwgYW5kIHJ1bnMgbmF0aXZlbHkgb24gV2luZG93cywgbWFjT1MsIGFuZCBMaW51eC4gQWxsIG9mIHlvdXIgc2VydmVycywga2V5cywgYW5kIGNyZWRlbnRpYWxzIHN0YXkgb24geW91ciBvd24gbWFjaGluZSDigJQgbm8gY2xvdWQsIG5vIHRlbGVtZXRyeSwgbm8gYWNjb3VudCByZXF1aXJlZC4KCiMjIEZlYXR1cmVzCgojIyMg8J+Wpe+4jyBJbnRlcmFjdGl2ZSBTU0ggdGVybWluYWwKLSAqKnh0ZXJtLmpzIGVuZ2luZSoqIOKAlCBmdWxsIEFOU0kgY29sb3VycywgMjU2IGNvbG91cnMsIHRydWUgY29sb3VyICgyNC1iaXQpLCBVbmljb2RlIGFuZCBVVEYtOC4KLSAqKkR5bmFtaWMgcmVzaXplKiog4oCUIHRoZSBQVFkgZm9sbG93cyB0aGUgd2luZG93IHNpemUgYXV0b21hdGljYWxseS4KLSAqKkZ1bGwgc2hlbGwgc3VwcG9ydCoqIOKAlCBgdmltYCwgYG5hbm9gLCBgaHRvcGAsIGB0bXV4YCwgYHN5c3RlbWN0bGAgYW5kIG90aGVyIGludGVyYWN0aXZlIHByb2dyYW1zIHdvcmsgYXMgZXhwZWN0ZWQuCi0gKipNdWx0aS10YWIgc2Vzc2lvbnMqKiDigJQgc3dpdGNoIGJldHdlZW4gc2V2ZXJhbCBzaW11bHRhbmVvdXMgU1NIIGFuZCBTRlRQIGNvbm5lY3Rpb25zLgotICoqVGVybWluYWwgdG9vbGJhcioqIOKAlCBmb250IHpvb20sIGNsZWFyIGJ1ZmZlciwgY29weSBzZWxlY3Rpb24sIHBhc3RlLCBhbmQgcmVjb25uZWN0LgotICoqUmlnaHQtY2xpY2sgcGFzdGUqKiDigJQgUHVUVFktc3R5bGUgZGlyZWN0IHBhc3RlLCBwbHVzIG1pZGRsZS1jbGljayBwYXN0ZSBvZiB0aGUgY3VycmVudCBzZWxlY3Rpb24uCgojIyMg8J+TgSBUd28tcGFuZWwgU0ZUUCBmaWxlIG1hbmFnZXIKLSAqKkR1YWwtcGFuZWwgd29ya2Zsb3cqKiDigJQgbG9jYWwgZmlsZXMgb24gdGhlIGxlZnQsIHJlbW90ZSBzZXJ2ZXIgb24gdGhlIHJpZ2h0LgotICoqRmlsZSBvcGVyYXRpb25zKiog4oCUIGNyZWF0ZSBkaXJlY3RvcnksIHJlbmFtZSwgZGVsZXRlLCBkb3VibGUtY2xpY2sgbmF2aWdhdGlvbiwgYnJlYWRjcnVtYiBqdW1wLgotICoqVXBsb2FkICYgZG93bmxvYWQqKiDigJQgdHJhbnNmZXJzIGluIGJvdGggZGlyZWN0aW9ucyB3aXRoIGJhY2tncm91bmQgY2h1bmtpbmcuCi0gKipUcmFuc2ZlciBxdWV1ZSoqIOKAlCBsaXZlIHByb2dyZXNzLCB0cmFuc2ZlciBzcGVlZCwgc3RhdHVzIGFuZCBlcnJvciByZXBvcnRpbmcuCgojIyMg8J+boe+4jyBTZWN1cml0eSwgYnVpbHQgaW4KLSAqKk9TLW5hdGl2ZSBrZXlyaW5nKiog4oCUIHBhc3N3b3JkcywgU1NIIGtleXMgYW5kIHBhc3NwaHJhc2VzIGFyZSBlbmNyeXB0ZWQgYXQgcmVzdCB3aXRoIHRoZSBvcGVyYXRpbmcgc3lzdGVtJ3Mgc2VjdXJlIHN0b3JhZ2UgKFdpbmRvd3MgQ3JlZGVudGlhbCBNYW5hZ2VyLCBtYWNPUyBLZXljaGFpbiwgTGludXggU2VjcmV0IFNlcnZpY2UpLiBOb3RoaW5nIHNlbnNpdGl2ZSBpcyBzdG9yZWQgaW4gcGxhaW50ZXh0LgotICoqSG9zdC1rZXkgdmVyaWZpY2F0aW9uKiog4oCUIGZpbmdlcnByaW50cyBhcmUgU0hBLTI1Ni4gVW5rbm93biBob3N0cyByZXF1aXJlIGV4cGxpY2l0IHRydXN0OyBhIGNoYW5nZWQgaG9zdCBrZXkgdHJpZ2dlcnMgYSBoaWdoLXByaW9yaXR5IE1JVE0gd2FybmluZy4KLSAqKkNsaXBib2FyZCBhdXRvLWNsZWFyKiog4oCUIGNyZWRlbnRpYWxzIGFyZSBjbGVhcmVkIGZyb20gdGhlIGNsaXBib2FyZCBhZnRlciAxNSwgMzAgb3IgNjAgc2Vjb25kcyAoY29uZmlndXJhYmxlKS4KLSAqKkVuY3J5cHRlZCBiYWNrdXAgJiByZXN0b3JlKiog4oCUIGV4cG9ydCBhbGwgc2VydmVycywgZ3JvdXBzIGFuZCBrZXlzIGFzIGEgc2luZ2xlIEFFUy0yNTYtR0NNICsgUEJLREYyICgxMDAsMDAwIHJvdW5kcykgZW5jcnlwdGVkIGAubmV4dXNrZXlgIGZpbGUuCi0gKipBcHAgbG9jayAmIDJGQSoqIOKAlCBvcHRpb25hbCBtYXN0ZXItcGFzc3dvcmQgbG9jayBhbmQgVE9UUCB0d28tZmFjdG9yIGF1dGhlbnRpY2F0aW9uLgotICoqWmVybyB0ZWxlbWV0cnkqKiDigJQgTmV4dXNTU0ggd29ya3MgMTAwJSBsb2NhbGx5LiBJdCBuZXZlciBwaG9uZXMgaG9tZS4KCiMjIyDwn5SRIFNTSCBrZXkgbWFuYWdlbWVudAotIEdlbmVyYXRlICoqRWQyNTUxOSoqIG9yICoqUlNBICgyMDQ4LzQwOTYtYml0KSoqIGtleSBwYWlycywgd2l0aCBvcHRpb25hbCBwYXNzcGhyYXNlLgotIEltcG9ydCBleGlzdGluZyBPcGVuU1NIIC8gUEVNIGtleXMgd2l0aCBhdXRvbWF0aWMgdmFsaWRhdGlvbi4KLSBPbmUtY2xpY2sgY29weSBvZiBwdWJsaWMga2V5cyBpbiBzdGFuZGFyZCBPcGVuU1NIIGZvcm1hdC4KCiMjIyDwn5OCIFNlcnZlciBwcm9maWxlcyAmIG9yZ2FuaXNhdGlvbgotIEdyb3VwIHNlcnZlcnMgaW50byBmb2xkZXJzIHdpdGggY3VzdG9tIGNvbG91cnMsIHRhZ3MgYW5kIGZhc3Qgc2VhcmNoLgotICoqUXVpY2sgQ29ubmVjdCoqIOKAlCBjb25uZWN0IGluc3RhbnRseSB3aXRob3V0IGNyZWF0aW5nIGEgcHJvZmlsZSBmaXJzdC4KLSAqKkNvbm5lY3Rpb24gaGlzdG9yeSoqIOKAlCBhIGxvY2FsIHJlY29yZCBvZiBwYXN0IGNvbm5lY3Rpb25zLgotICoqMTQgdGVybWluYWwgdGhlbWVzKiog4oCUIGluY2x1ZGluZyBDeWJlcnB1bmsgTmVvbiwgRHJhY3VsYSBQcm8sIFRva3lvIE5pZ2h0LCBOb3JkIEZyb3N0LCBHcnV2Ym94IERhcmssIENhdHBwdWNjaW4gTW9jaGEgYW5kIG1vcmUuCgojIyBTY3JlZW5zaG90cwoKPiBTY3JlZW5zaG90cyBsaXZlIGluIFtgc2NyZWVuc2hvdHMvYF0oc2NyZWVuc2hvdHMvKS4gSWYgdGhlIGltYWdlcyBiZWxvdyBkbyBub3QgcmVuZGVyIHlldCwgdGhlIFBORyBmaWxlcyBhcmUgYmVpbmcgYWRkZWQgdG8gdGhlIHJlcG8g4oCUIHRoZSBwYXRocyBhcmUgYWxyZWFkeSBpbiBwbGFjZS4KCiFbVGVybWluYWwgc2Vzc2lvbl0oc2NyZWVuc2hvdHMvdGVybWluYWxfY3liZXJwdW5rLndlYnApCipUZXJtaW5hbCBzZXNzaW9uIOKAlCBDeWJlcnB1bmsgTmVvbiB0aGVtZSoKCiFbQXBwbGljYXRpb24gUHJlZmVyZW5jZXNdKHNjcmVlbnNob3RzL2FwcF9wcmVmZXJlbmNlcy53ZWJwKQoqQXBwbGljYXRpb24gUHJlZmVyZW5jZXMg4oCUIDE0IHRlcm1pbmFsIHRoZW1lcywgY29weSAmIHBhc3RlLCB0eXBvZ3JhcGh5KgoKIyMgSW5zdGFsbGF0aW9uCgpEb3dubG9hZCB0aGUgbGF0ZXN0IGluc3RhbGxlciBmcm9tIHRoZSBbKipSZWxlYXNlcyBwYWdlKipdKGh0dHBzOi8vZ2l0aHViLmNvbS9IZXNoYW1LaG9sZWYvTmV4dXNTU0gvcmVsZWFzZXMpIOKAlCBpbnN0YWxsZXJzIGFyZSBidWlsdCBhdXRvbWF0aWNhbGx5IGZvciBldmVyeSB2ZXJzaW9uIHRhZy4KCnwgUGxhdGZvcm0gfCBGaWxlIHwgTm90ZXMgfAp8LS0tfC0tLXwtLS18CnwgKipXaW5kb3dzKiogfCBgTmV4dXNTU0hfMS4wLjBfeDY0LXNldHVwLmV4ZWAgfCBOU0lTIGluc3RhbGxlciwgNjQtYml0IHwKfCAqKm1hY09TKiogfCBgTmV4dXNTU0hfMS4wLjBfYWFyY2g2NC5kbWdgIC8gYE5leHVzU1NIXzEuMC4wX3g2NC5kbWdgIHwgQXBwbGUgU2lsaWNvbiBhbmQgSW50ZWwgfAp8ICoqTGludXgqKiB8IGBOZXh1c1NTSF8xLjAuMF9hbWQ2NC5kZWJgIHwgRGViaWFuIC8gVWJ1bnR1IHwKCllvdSBjYW4gYWxzbyBncmFiIHRoZSBsYXRlc3QgYnVpbGQgZnJvbSB0aGUgcHJvamVjdCB3ZWJzaXRlOiA8aHR0cHM6Ly9uZXh1c3NzaC5ob3RzaGVsbHMubmV0PgoKIyMgQnVpbGQgZnJvbSBzb3VyY2UKCiMjIyBQcmVyZXF1aXNpdGVzCi0gW05vZGUuanNdKGh0dHBzOi8vbm9kZWpzLm9yZykgMjArIGFuZCBucG0KLSBbUnVzdF0oaHR0cHM6Ly9ydXN0dXAucnMpIChzdGFibGUpIHdpdGggQ2FyZ28KLSBMaW51eCBidWlsZCBkZXBlbmRlbmNpZXMgKERlYmlhbi9VYnVudHUpOgogIGBgYGJhc2gKICBzdWRvIGFwdCBpbnN0YWxsIGxpYndlYmtpdDJndGstNC4xLWRldiBsaWJhcHBpbmRpY2F0b3IzLWRldiBsaWJyc3ZnMi1kZXYgcGF0Y2hlbGYKICBgYGAKCiMjIyBTdGVwcwpgYGBiYXNoCiMgQ2xvbmUgdGhlIHJlcG8KZ2l0IGNsb25lIGh0dHBzOi8vZ2l0aHViLmNvbS9IZXNoYW1LaG9sZWYvTmV4dXNTU0guZ2l0CmNkIE5leHVzU1NICgojIEluc3RhbGwgZnJvbnRlbmQgZGVwZW5kZW5jaWVzCm5wbSBpbnN0YWxsCgojIFJlc3RvcmUgdGhlIGJpbmFyeSBhc3NldHMgKHRoZXkgYXJlIHN0b3JlZCBiYXNlNjQtZW5jb2RlZCBzbyB0aGUKIyByZXBvc2l0b3J5IHN0YXlzIHRleHQtb25seSkgYW5kIHJlZ2VuZXJhdGUgdGhlIHBsYXRmb3JtIGljb25zCmJhc2U2NCAtZCBidWlsZC9pY29uLnBuZy5iNjQgPiBidWlsZC9pY29uLnBuZwpiYXNlNjQgLWQgcHVibGljL2hvdHNoZWxscy1mbGFtZS5wbmcuYjY0ID4gcHVibGljL2hvdHNoZWxscy1mbGFtZS5wbmcKbnB4IEB0YXVyaS1hcHBzL2NsaUAyIGljb24gYnVpbGQvaWNvbi5wbmcKCiMgUnVuIGluIGRldmVsb3BtZW50IG1vZGUKbnBtIHJ1biB0YXVyaTpkZXYKCiMgT3IgYnVpbGQgYSByZWxlYXNlIGluc3RhbGxlciBmb3IgeW91ciBwbGF0Zm9ybQpucG0gcnVuIHRhdXJpOmJ1aWxkCmBgYAoKVGhlIGZpbmlzaGVkIGluc3RhbGxlcnMgbGFuZCBpbiBgc3JjLXRhdXJpL3RhcmdldC9yZWxlYXNlL2J1bmRsZS9gLgoKIyMjIFRlc3RzCmBgYGJhc2gKY2FyZ28gdGVzdCAtLW1hbmlmZXN0LXBhdGggc3JjLXRhdXJpL0NhcmdvLnRvbWwKbm9kZSB0ZXN0cy90ZXN0LWNvcmUuanMKYGBgCgojIyBUZWNoIHN0YWNrCgp8IExheWVyIHwgVGVjaG5vbG9neSB8CnwtLS18LS0tfAp8IERlc2t0b3Agc2hlbGwgfCBbVGF1cmldKGh0dHBzOi8vdGF1cmkuYXBwKSB2MiAoUnVzdCkgfAp8IEZyb250ZW5kIHwgUmVhY3QgMTkgKyBUeXBlU2NyaXB0ICsgVml0ZSArIFRhaWx3aW5kIENTUyB2NCB8CnwgVGVybWluYWwgfCB4dGVybS5qcyB8CnwgU1NIIC8gU0ZUUCB8IGBydXNzaGAgKyBgcnVzc2gtc2Z0cGAgKFJ1c3QpIHwKfCBEYXRhYmFzZSB8IFNRTGl0ZSB2aWEgYHJ1c3FsaXRlYCB8CnwgU2VjdXJlIHN0b3JhZ2UgfCBPUyBrZXlyaW5nIHZpYSB0aGUgYGtleXJpbmdgIGNyYXRlIHwKfCBDcnlwdG9ncmFwaHkgfCBBRVMtMjU2LUdDTSwgUEJLREYyLVNIQTI1NiwgRWQyNTUxOSAoYGFlcy1nY21gLCBgcGJrZGYyYCwgYHNzaC1rZXlgKSB8CgojIyBDb250cmlidXRpbmcKCkNvbnRyaWJ1dGlvbnMgYXJlIHdlbGNvbWUhIFBsZWFzZToKCjEuIEZvcmsgdGhlIHJlcG8gYW5kIGNyZWF0ZSBhIGZlYXR1cmUgYnJhbmNoLgoyLiBSdW4gdGhlIHRlc3RzIChgY2FyZ28gdGVzdGAgYW5kIGBub2RlIHRlc3RzL3Rlc3QtY29yZS5qc2ApIGJlZm9yZSBvcGVuaW5nIGEgUFIuCjMuIEtlZXAgdGhlIFVJIGNvbnNpc3RlbnQgd2l0aCB0aGUgZXhpc3RpbmcgZGFyayB0aGVtZSBhbmQgdGhlIDE2cHggcm91bmRlZC1yZWN0YW5nbGUgYnV0dG9uIHN0eWxlLgo0LiBPcGVuIGEgcHVsbCByZXF1ZXN0IHdpdGggYSBjbGVhciBkZXNjcmlwdGlvbiBvZiB0aGUgY2hhbmdlLgoKRm91bmQgYSBzZWN1cml0eSBpc3N1ZT8gUGxlYXNlIHJlcG9ydCBpdCBwcml2YXRlbHkg4oCUIGRvIG5vdCBvcGVuIGEgcHVibGljIGlzc3VlIHdpdGggY3JlZGVudGlhbHMgb3IgZXhwbG9pdCBkZXRhaWxzLgoKIyMgTGljZW5zZQoKTmV4dXNTU0ggaXMgb3BlbiBzb3VyY2UgdW5kZXIgdGhlICoqSVNDIExpY2Vuc2UqKiDigJQgc2VlIFtMSUNFTlNFXShMSUNFTlNFKS4gQ29weXJpZ2h0IMKpIDIwMjYgSEtNZWRpYS4KCi0tLQoKPGRpdiBhbGlnbj0iY2VudGVyIj4KCk1hZGUgd2l0aCDinaTvuI8gYnkgW0hLTWVkaWFdKGh0dHBzOi8vd3d3LmhvdHNoZWxscy5uZXQpIMK3IFdlYnNpdGU6IFtuZXh1c3NzaC5ob3RzaGVsbHMubmV0XShodHRwczovL25leHVzc3NoLmhvdHNoZWxscy5uZXQpCgo8L2Rpdj4K
+<div align="center">
+
+<img src="assets/nexusssh-icon.svg" alt="NexusSSH logo" width="128" height="128">
+
+# NexusSSH
+
+**A modern, open-source SSH & SFTP desktop client — fast, secure, and 100% local.**
+
+[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#installation)
+[![Tauri](https://img.shields.io/badge/Tauri-2.x-24C8DB.svg)](https://tauri.app)
+[![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev)
+[![GitHub release](https://img.shields.io/github/v/release/HeshamKholef/NexusSSH)](https://github.com/HeshamKholef/NexusSSH/releases)
+
+[Download](#installation) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [Build from source](#build-from-source) &nbsp;·&nbsp; [Contributing](#contributing) &nbsp;·&nbsp; [Website](https://nexusssh.hotshells.net)
+
+</div>
+
+---
+
+NexusSSH is a free, open-source desktop client for SSH terminals and SFTP file transfers. It is built with [Tauri](https://tauri.app) (Rust backend) and React, so it is tiny (~8 MB), fast, and runs natively on Windows, macOS, and Linux. All of your servers, keys, and credentials stay on your own machine — no cloud, no telemetry, no account required.
+
+## Features
+
+### 🖥️ Interactive SSH terminal
+- **xterm.js engine** — full ANSI colours, 256 colours, true colour (24-bit), Unicode and UTF-8.
+- **Dynamic resize** — the PTY follows the window size automatically.
+- **Full shell support** — `vim`, `nano`, `htop`, `tmux`, `systemctl` and other interactive programs work as expected.
+- **Multi-tab sessions** — switch between several simultaneous SSH and SFTP connections.
+- **Terminal toolbar** — font zoom, clear buffer, copy selection, paste, and reconnect.
+- **Right-click paste** — PuTTY-style direct paste, plus middle-click paste of the current selection.
+
+### 📁 Two-panel SFTP file manager
+- **Dual-panel workflow** — local files on the left, remote server on the right.
+- **File operations** — create directory, rename, delete, double-click navigation, breadcrumb jump.
+- **Upload & download** — transfers in both directions with background chunking.
+- **Transfer queue** — live progress, transfer speed, status and error reporting.
+
+### 🛡️ Security, built in
+- **OS-native keyring** — passwords, SSH keys and passphrases are encrypted at rest with the operating system's secure storage (Windows Credential Manager, macOS Keychain, Linux Secret Service). Nothing sensitive is stored in plaintext.
+- **Host-key verification** — fingerprints are SHA-256. Unknown hosts require explicit trust; a changed host key triggers a high-priority MITM warning.
+- **Clipboard auto-clear** — credentials are cleared from the clipboard after 15, 30 or 60 seconds (configurable).
+- **Encrypted backup & restore** — export all servers, groups and keys as a single AES-256-GCM + PBKDF2 (100,000 rounds) encrypted `.nexuskey` file.
+- **App lock & 2FA** — optional master-password lock and TOTP two-factor authentication.
+- **Zero telemetry** — NexusSSH works 100% locally. It never phones home.
+
+### 🔑 SSH key management
+- Generate **Ed25519** or **RSA (2048/4096-bit)** key pairs, with optional passphrase.
+- Import existing OpenSSH / PEM keys with automatic validation.
+- One-click copy of public keys in standard OpenSSH format.
+
+### 📂 Server profiles & organisation
+- Group servers into folders with custom colours, tags and fast search.
+- **Quick Connect** — connect instantly without creating a profile first.
+- **Connection history** — a local record of past connections.
+- **14 terminal themes** — including Cyberpunk Neon, Dracula Pro, Tokyo Night, Nord Frost, Gruvbox Dark, Catppuccin Mocha and more.
+
+## Screenshots
+
+> Screenshots live in [`screenshots/`](screenshots/). If the images below do not render yet, the PNG files are being added to the repo — the paths are already in place.
+
+![Terminal session](screenshots/terminal_cyberpunk.webp)
+*Terminal session — Cyberpunk Neon theme*
+
+![Application Preferences](screenshots/app_preferences.webp)
+*Application Preferences — 14 terminal themes, copy & paste, typography*
+
+## Installation
+
+Download the latest installer from the [**Releases page**](https://github.com/HeshamKholef/NexusSSH/releases) — installers are built automatically for every version tag.
+
+| Platform | File | Notes |
+|---|---|---|
+| **Windows** | `NexusSSH_1.0.0_x64-setup.exe` | NSIS installer, 64-bit |
+| **macOS** | `NexusSSH_1.0.0_aarch64.dmg` / `NexusSSH_1.0.0_x64.dmg` | Apple Silicon and Intel |
+| **Linux** | `NexusSSH_1.0.0_amd64.deb` | Debian / Ubuntu |
+
+You can also grab the latest build from the project website: <https://nexusssh.hotshells.net>
+
+## Build from source
+
+### Prerequisites
+- [Node.js](https://nodejs.org) 20+ and npm
+- [Rust](https://rustup.rs) (stable) with Cargo
+- Linux build dependencies (Debian/Ubuntu):
+  ```bash
+  sudo apt install libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+  ```
+
+### Steps
+```bash
+# Clone the repo
+git clone https://github.com/HeshamKholef/NexusSSH.git
+cd NexusSSH
+
+# Install frontend dependencies
+npm install
+
+# Restore the binary assets (they are stored base64-encoded so the
+# repository stays text-only) and regenerate the platform icons
+base64 -d build/icon.png.b64 > build/icon.png
+base64 -d public/hotshells-flame.png.b64 > public/hotshells-flame.png
+npx @tauri-apps/cli@2 icon build/icon.png
+
+# Run in development mode
+npm run tauri:dev
+
+# Or build a release installer for your platform
+npm run tauri:build
+```
+
+The finished installers land in `src-tauri/target/release/bundle/`.
+
+### Tests
+```bash
+cargo test --manifest-path src-tauri/Cargo.toml
+node tests/test-core.js
+```
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Desktop shell | [Tauri](https://tauri.app) v2 (Rust) |
+| Frontend | React 19 + TypeScript + Vite + Tailwind CSS v4 |
+| Terminal | xterm.js |
+| SSH / SFTP | `russh` + `russh-sftp` (Rust) |
+| Database | SQLite via `rusqlite` |
+| Secure storage | OS keyring via the `keyring` crate |
+| Cryptography | AES-256-GCM, PBKDF2-SHA256, Ed25519 (`aes-gcm`, `pbkdf2`, `ssh-key`) |
+
+## Contributing
+
+Contributions are welcome! Please:
+
+1. Fork the repo and create a feature branch.
+2. Run the tests (`cargo test` and `node tests/test-core.js`) before opening a PR.
+3. Keep the UI consistent with the existing dark theme and the 16px rounded-rectangle button style.
+4. Open a pull request with a clear description of the change.
+
+Found a security issue? Please report it privately — do not open a public issue with credentials or exploit details.
+
+## License
+
+NexusSSH is open source under the **ISC License** — see [LICENSE](LICENSE). Copyright © 2026 HKMedia.
+
+---
+
+<div align="center">
+
+Made with ❤️ by [HKMedia](https://www.hotshells.net) · Website: [nexusssh.hotshells.net](https://nexusssh.hotshells.net)
+
+</div>
