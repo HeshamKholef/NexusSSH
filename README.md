@@ -148,6 +148,6 @@ NexusSSH is open source under the **ISC License** — see [LICENSE](LICENSE). Co
 
 <div align="center">
 
-Made with ❤️ by [HKMedia](https://www.hotshells.net) · Website: [nexusssh.hotshells.net](https://nexusssh.hotshells.net)
+Made with ❤️ by HotShells WSP · Website: https://www.hotshells.net
 
 </div>
