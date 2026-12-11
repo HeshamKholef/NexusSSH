@@ -1,0 +1,199 @@
+# ==============================================================================
+# NexusSSH Production Web Server Hardening & Optimization (.htaccess)
+# Designed for Apache 2.4+ | HotShells Infrastructure Standards
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. CORE SERVER SECURITY & DIRECTORY HARDENING
+# ------------------------------------------------------------------------------
+
+# Default index
+DirectoryIndex index.php index.html
+
+# Disable Directory Browsing (prevents directory listings of /release, /img, etc.)
+Options -Indexes -MultiViews
+
+# Follow symbolic links (standard for rewrite engines)
+Options +FollowSymLinks
+
+# Disable Server Signature (prevents leaking Apache version numbers)
+ServerSignature Off
+
+# Enforce UTF-8 as default character set
+AddDefaultCharset UTF-8
+DefaultLanguage en-US
+
+# ------------------------------------------------------------------------------
+# 2. HTTP SECURITY HEADERS (mod_headers)
+# ------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    # Prevent MIME type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Protect against Clickjacking / UI Redressing
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Legacy Cross-Site Scripting (XSS) filter
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Enforce referrer privacy
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Disable risky browser APIs and hardware features not used by this site
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), vr=(), accelerometer=(), gyroscope=()"
+
+    # HTTP Strict Transport Security (HSTS) - Enforce HTTPS for 1 year
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
+
+    # Content Security Policy (CSP) - Hardened for static presentation + Google Fonts
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';"
+
+    # Remove server-identifying response headers
+    Header unset X-Powered-By
+    Header unset Server
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 3. URL REWRITING & HTTPS ENFORCEMENT (mod_rewrite)
+# ------------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Block HTTP methods other than GET, POST, and HEAD (blocks TRACE, TRACK, DELETE, etc.)
+    RewriteCond %{REQUEST_METHOD} !^(GET|POST|HEAD) [NC]
+    RewriteRule .* - [F,L]
+
+    # Force HTTPS (uncomment when SSL certificate is active on host)
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Block common malicious query string exploit patterns
+    RewriteCond %{QUERY_STRING} (eval\(|base64_decode|system\(|passthru\(|exec\() [NC,OR]
+    RewriteCond %{QUERY_STRING} (<|%3C)([^s]*s)+cript.*(>|%3E) [NC,OR]
+    RewriteCond %{QUERY_STRING} (union.*select|insert.*into|drop.*table) [NC,OR]
+    RewriteCond %{QUERY_STRING} (\.\./|\.\.\\|/etc/passwd|/boot\.ini) [NC]
+    RewriteRule .* - [F,L]
+
+    # Block access to malicious or scanning User-Agents
+    RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|wpscan|dirbuster|acunetix|masscan|zgrab) [NC]
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 4. SENSITIVE FILE ACCESS RESTRICTIONS
+# ------------------------------------------------------------------------------
+# Block access to hidden files and directories (starting with a dot, e.g. .git, .env)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Specifically protect this .htaccess file and any config / database / backup files
+<FilesMatch "(^#.*#|\.(bak|config|sql|sqlite|db|log|sh|ini|env|md|ts|map)|~)$">
+    Require all denied
+</FilesMatch>
+
+# ------------------------------------------------------------------------------
+# 5. MIME TYPES & DOWNLOAD OPTIMIZATION
+# ------------------------------------------------------------------------------
+<IfModule mod_mime.c>
+    # Executable installer download
+    AddType application/vnd.microsoft.portable-executable exe
+    AddType application/octet-stream exe
+
+    # Web assets
+    AddType text/html;charset=UTF-8 html htm
+    AddType text/css;charset=UTF-8 css
+    AddType application/javascript;charset=UTF-8 js
+    AddType application/json;charset=UTF-8 json
+    AddType image/svg+xml svg svgz
+    AddType image/webp webp
+    AddType image/png png
+    AddType image/jpeg jpg jpeg
+    AddType font/woff2 woff2
+    AddType font/woff woff
+</IfModule>
+
+# Enforce direct file download disposition for Windows executable releases
+<FilesMatch "\.exe$">
+    <IfModule mod_headers.c>
+        Header set Content-Disposition "attachment"
+        Header set X-Content-Type-Options "nosniff"
+        # Cache installer for 1 day while ensuring revalidation
+        Header set Cache-Control "public, max-age=86400, must-revalidate"
+    </IfModule>
+</FilesMatch>
+
+# ------------------------------------------------------------------------------
+# 6. GZIP / BROTLI COMPRESSION (mod_deflate)
+# ------------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    # Compress HTML, CSS, JavaScript, Text, XML, Fonts and SVG
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE font/opentype
+    AddOutputFilterByType DEFLATE font/otf
+    AddOutputFilterByType DEFLATE font/ttf
+    AddOutputFilterByType DEFLATE font/woff
+    AddOutputFilterByType DEFLATE font/woff2
+    AddOutputFilterByType DEFLATE image/svg+xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/xml
+
+    # Skip compression for already compressed file formats
+    SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|webp|zip|gz|tgz|bz2|exe|rar)$ no-gzip dont-vary
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 7. BROWSER CACHING (mod_expires & mod_headers)
+# ------------------------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+
+    # HTML: Cache for 1 hour to ensure updates propagate quickly
+    ExpiresByType text/html "access plus 1 hour"
+
+    # Static Assets (Images, Fonts): Cache for 1 year
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+
+    # CSS & JavaScript: Cache for 1 month
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+
+    # Installer Executable: Cache for 1 day
+    ExpiresByType application/vnd.microsoft.portable-executable "access plus 1 day"
+    ExpiresByType application/octet-stream "access plus 1 day"
+</IfModule>
+
+# Cache-Control headers fallback
+<IfModule mod_headers.c>
+    # 1 year cache for static image and font assets
+    <FilesMatch "\.(ico|pdf|jpg|jpeg|png|webp|svg|woff|woff2)$">
+        Header set Cache-Control "max-age=31536000, public, immutable"
+    </FilesMatch>
+
+    # 1 hour cache for HTML pages
+    <FilesMatch "\.(html|htm)$">
+        Header set Cache-Control "max-age=3600, public, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 8. CUSTOM ERROR PAGES (Graceful Degradation)
+# ------------------------------------------------------------------------------
+ErrorDocument 403 /index.php
+ErrorDocument 404 /index.php
+ErrorDocument 500 /index.php

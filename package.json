@@ -1,0 +1,115 @@
+{
+  "name": "hkmedia-ssh",
+  "version": "1.0.0",
+  "description": "NexusSSH - Modern SSH & SFTP Desktop Client",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev:vite": "vite",
+    "dev:electron": "node dev-runner.js",
+    "dev": "concurrently -k \"npm run dev:vite\" \"npm run dev:electron\"",
+    "build:electron": "node build-electron.js",
+    "build:vite": "vite build",
+    "build": "npm run build:vite && npm run build:electron",
+    "package:exe": "node package-win.js",
+    "package:linux": "node package-linux.js",
+    "build:installer": "npm run build && electron-builder --win nsis",
+    "build:deb": "npm run build && electron-builder --linux deb",
+    "build:appimage": "npm run build && electron-builder --linux AppImage",
+    "build:linux": "npm run build && electron-builder --linux deb AppImage",
+    "start": "electron dist-electron/main.js",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
+  },
+  "productName": "NexusSSH",
+  "build": {
+    "appId": "com.nexusssh.app",
+    "productName": "NexusSSH",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "icon": "build/icon.png",
+      "category": "Network",
+      "maintainer": "HKMedia",
+      "synopsis": "Modern SSH & SFTP Desktop Client",
+      "description": "NexusSSH is a premium desktop SSH and SFTP client with encrypted credential storage, key management, and a beautiful terminal interface."
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libsecret-1-0",
+        "libatspi2.0-0"
+      ],
+      "priority": "optional",
+      "compression": "xz"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NexusSSH",
+      "deleteAppDataOnUninstall": true,
+      "include": "build/installer.nsh"
+    }
+  },
+  "keywords": [],
+  "author": "HKMedia",
+  "homepage": "https://github.com/HeshamKholef/NexusSSH",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/addon-search": "^0.16.0",
+    "@xterm/xterm": "^6.0.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.47.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "sql.js": "^1.14.2",
+    "ssh2": "^1.17.0",
+    "tailwind-merge": "^3.7.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/cli": "^2.13.0",
+    "@tauri-apps/plugin-opener": "^2.7.3",
+    "@types/node": "^26.6.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.4.11",
+    "@types/ssh2": "^1.15.6",
+    "@vitejs/plugin-react": "^6.1.1",
+    "autoprefixer": "^10.6.1",
+    "concurrently": "^10.0.5",
+    "cross-env": "^10.1.0",
+    "electron": "^44.4.4",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.28",
+    "sharp": "^0.35.4",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  }
+}

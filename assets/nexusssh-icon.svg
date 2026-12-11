@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="win">
+      <rect x="48" y="48" width="416" height="416" rx="48" />
+    </clipPath>
+  </defs>
+  <!-- Teal terminal window -->
+  <g clip-path="url(#win)">
+    <rect x="48" y="48" width="416" height="416" fill="#009D8F" />
+    <!-- Cream title bar -->
+    <rect x="48" y="48" width="416" height="96" fill="#F3EDE0" />
+    <!-- Divider under the title bar -->
+    <rect x="48" y="144" width="416" height="10" fill="#262626" />
+  </g>
+  <!-- Dark outline -->
+  <rect x="48" y="48" width="416" height="416" rx="48" fill="none" stroke="#262626" stroke-width="16" />
+  <!-- Window dots -->
+  <circle cx="112" cy="96" r="14" fill="#262626" />
+  <circle cx="154" cy="96" r="14" fill="#262626" />
+  <circle cx="196" cy="96" r="14" fill="#262626" />
+  <!-- Prompt: > with dark outline, then cream -->
+  <path d="M168 246 L252 318 L168 390" fill="none" stroke="#262626" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M168 246 L252 318 L168 390" fill="none" stroke="#F3EDE0" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Underscore -->
+  <rect x="292" y="366" width="112" height="30" rx="15" fill="#262626" />
+  <rect x="292" y="366" width="112" height="30" rx="15" fill="#F3EDE0" transform="translate(0 -6)" />
+</svg>

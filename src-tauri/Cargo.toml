@@ -1,0 +1,53 @@
+[package]
+name = "nexusssh"
+default-run = "nexusssh"
+version = "1.0.0"
+description = "NexusSSH - Modern SSH & SFTP Desktop Client"
+authors = ["HKMedia"]
+license = "ISC"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# SQLite (bundled so no system libsqlite3-dev is needed). Same tables as
+# Electron's sql.js database; the file format is plain SQLite, so an
+# existing nexusssh.db opens directly.
+rusqlite = { version = "0.44", features = ["bundled"] }
+# SSH (pure Rust, async) + SFTP over russh channels.
+russh = "=0.66.1"
+russh-sftp = "4"
+# OpenSSH key formats: generate / parse / encrypt. Features: ed25519 + rsa
+# keygen, OpenSSH private-key encryption, PuTTY .ppk import, ECDSA (SEC1).
+ssh-key = { version = "=0.7.0-rc.13", features = ["ed25519", "rsa", "encryption", "ppk", "ecdsa"] }
+# PKCS#1 / PKCS#8 PEM import fallback (ssh-key only parses OpenSSH + PPK).
+rsa = "0.10"
+ed25519-dalek = { version = "3", features = ["pkcs8"] }
+tokio = { version = "1", features = ["full"] }
+aes-gcm = "0.11"
+pbkdf2 = "0.13"
+sha2 = "0.11"
+sha1 = "0.10"
+hmac = "0.12"
+rand = "0.10"
+base64 = "0.23"
+hex = "0.4"
+chrono = { version = "0.4", features = ["clock"] }
+uuid = { version = "1", features = ["v4"] }
+# OS credential store (Secret Service on Linux, DPAPI / Keychain elsewhere).
+keyring = "4"
+arboard = { version = "3", features = ["wayland-data-control"] }
+qrcode = "0.15"
+png = "0.18"
+dirs = "6"
+
+[profile.release]
+lto = true
+codegen-units = 1
