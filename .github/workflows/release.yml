@@ -62,8 +62,8 @@ jobs:
         # platform icon set from the source icon.
         shell: bash
         run: |
-          base64 -d build/icon.png.b64 > build/icon.png
-          base64 -d public/hotshells-flame.png.b64 > public/hotshells-flame.png
+          openssl base64 -d -in build/icon.png.b64 -out build/icon.png
+          openssl base64 -d -in public/hotshells-flame.png.b64 -out public/hotshells-flame.png
           npx --yes @tauri-apps/cli@2 icon build/icon.png
 
       - name: Build and publish release
