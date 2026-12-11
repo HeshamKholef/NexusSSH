@@ -79,6 +79,6 @@ jobs:
             - **macOS:** `NexusSSH_*.dmg`
             - **Linux:** `NexusSSH_*_amd64.deb`
             Website: https://nexusssh.hotshells.net
-          releaseDraft: true
+          releaseDraft: false
           prerelease: false
           args: --bundles ${{ matrix.bundle }}
