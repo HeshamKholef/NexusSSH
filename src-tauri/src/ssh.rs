@@ -476,10 +476,25 @@ impl SshManager {
                     }
                 }
                 "agent" => {
+                    // russh's `AgentClient::connect_env()` only exists on Unix
+                    // (it reads SSH_AUTH_SOCK). On Windows the OpenSSH agent
+                    // is reached via its named pipe instead.
+                    #[cfg(unix)]
                     let mut agent = AgentClient::connect_env().await.map_err(|_| {
                         "SSH agent not available. Start ssh-agent and add a key, or use password / key authentication."
                             .to_string()
                     })?;
+                    #[cfg(windows)]
+                    let mut agent = {
+                        use tokio::net::windows::named_pipe::ClientOptions;
+                        let stream = ClientOptions::new()
+                            .open(r"\\.\pipe\openssh-ssh-agent")
+                            .map_err(|_| {
+                                "SSH agent not available. Start the OpenSSH Authentication Agent service and add a key, or use password / key authentication."
+                                    .to_string()
+                            })?;
+                        AgentClient::connect(stream)
+                    };
                     let identities = agent.request_identities().await.map_err(|e| e.to_string())?;
                     if identities.is_empty() {
                         return Err(
